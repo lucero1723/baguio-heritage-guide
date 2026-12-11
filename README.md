@@ -1,43 +1,52 @@
-# Astro Starter Kit: Minimal
+# Baguio City, Benguet
+
+**Summer Capital & Cordilleran Craft Guide**
+
+A responsive cultural heritage, tourism, and festival guide to Baguio City and
+the surrounding Cordillera. Built with Astro, Tailwind CSS v4, and GSAP.
+
+## Run locally
+
+Requires Node.js 22.23.4 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Astro prints the local development URL. Build and preview the static site with:
 
-## 🚀 Project Structure
+```sh
+npm run build
+npm run preview
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+## Pages
+
+- `/` — destination overview and featured highlights
+- `/landmarks` — eight heritage places with photos and an OpenStreetMap view
+- `/festivals` — annual Baguio and Benguet events, etiquette, and travel tips
+- `/visit` — transport, seasonal guidance, tourism office hours, and an accessible inquiry form
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/   Header, footer, cards, page banner, sections, and form
+├── data/         Site, landmark, and festival content
+├── layouts/      Shared page layout and metadata
+├── pages/        Four static routes
+├── scripts/      GSAP motion, scroll effects, and theme/menu controls
+└── styles/       Tailwind v4 theme and semantic design tokens
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Notes
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- The contact form is a client-side demonstration. It validates fields but
+  does not send or store submissions; current visitor contacts are linked to
+  the official [Baguio VISITA portal](https://visita.baguio.gov.ph/).
+- Landmark and festival photo captions link to each Wikimedia Commons source
+  and its license. The map is provided by OpenStreetMap; map data attribution
+  appears below the embedded map.
+- Office hours and festival periods can change. Confirm details with official
+  city and provincial sources before travel.

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site.js';
+
+const gettingThere = [
+  {
+    title: 'By air',
+    body: 'Loakan Airport handles only small charter flights. Most visitors fly into Clark (CRK) or Manila (MNL), then take a bus or drive up. Clark is the shorter land transfer at roughly 3–4 hours.',
+  },
+  {
+    title: 'By bus',
+    body: 'Direct buses leave Manila (Cubao and Pasay terminals) around the clock. The run is 4–6 hours depending on route and traffic. Book a reserved seat for weekend and festival travel.',
+  },
+  {
+    title: 'By private car',
+    body: 'Take NLEX–TPLEX, then climb via Marcos Highway, Kennon Road or Naguilian Road. Marcos Highway is the most reliable in the rainy season; Kennon Road closes after heavy storms.',
+  },
+  {
+    title: 'Getting around',
+    body: 'Jeepneys and taxis cover the city; the downtown core is walkable. Traffic is heavy on weekends and during Panagbenga — plan for walking shoes rather than a car.',
+  },
+];
+
+const bestMonths = [
+  { months: 'Nov – May', label: 'Dry season', note: 'Cool, clear and the best window for ridge-line views. December to February nights drop to 12–15 °C.' },
+  { months: 'February', label: 'Panagbenga', note: 'Peak festival month. Book early, expect crowds and road closures — and the best flower displays of the year.' },
+  { months: 'Jun – Oct', label: 'Wet season', note: 'Afternoon downpours and the wettest stretch is July to August. Fewer crowds, lower rates, pack rain gear.' },
+];
+---
+
+<BaseLayout
+  title="Visitor Guide & Tourism Desk"
+  description="How to get to Baguio City, the best months to visit, tourism office hours, and a visitor inquiry form."
+>
+  <PageHeader
+    eyebrow="Visitor Guide & Tourism Desk"
+    title="Practical details for the climb up"
+    description="Transport, seasons, indicative office hours, and the official portal for current tourism contacts — everything that is easier to know before you arrive."
+  />
+
+  <Section eyebrow="Practical information" title="How to get there">
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {
+        gettingThere.map((item) => (
+          <div class="reveal rounded-2xl border border-line bg-card p-6">
+            <h3 class="text-lg font-bold text-ink">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section tone="muted" eyebrow="When to come" title="Best months to visit">
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        bestMonths.map((item) => (
+          <div class="reveal flex h-full flex-col rounded-2xl border border-line bg-card p-6">
+            <p class="font-display text-xl font-bold text-brand">{item.months}</p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{item.label}</p>
+            <p class="mt-3 text-sm leading-relaxed text-ink-soft">{item.note}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section eyebrow="Tourism desk" title="Local tourism office">
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="reveal rounded-3xl border border-line bg-card p-6 sm:p-8">
+        <h3 class="text-xl font-bold text-ink">{site.tourismOffice.name}</h3>
+        <p class="mt-4 text-sm leading-relaxed text-ink-soft">
+          For current contact details, visitor guidelines, and updates, visit the
+          <a href={site.tourismOffice.website} target="_blank" rel="noreferrer" class="ml-1 font-medium text-brand hover:underline">
+            official Baguio VISITA portal
+          </a>.
+        </p>
+
+        <h4 class="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">Office hours</h4>
+        <p class="mt-2 text-xs leading-relaxed text-ink-soft">
+          Indicative weekday government-office hours. Schedules may change; confirm through the official portal before visiting.
+        </p>
+        <table class="mt-3 w-full text-sm">
+          <caption class="sr-only">Indicative weekday government office hours in Baguio City</caption>
+          <tbody>
+            {
+              site.tourismOffice.hours.map((row) => (
+                <tr class="border-t border-line">
+                  <th scope="row" class="py-2.5 pr-4 text-left font-medium text-ink">{row.day}</th>
+                  <td class="py-2.5 text-right text-ink-soft">{row.time}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+
+        <p class="mt-5 text-xs leading-relaxed text-ink-soft">
+          Hours may change on public holidays. Confirm the current schedule through the official portal before visiting.
+        </p>
+      </div>
+
+      <div class="reveal rounded-3xl border border-line bg-card p-6 sm:p-8">
+        <h3 class="text-xl font-bold text-ink">Before you arrive</h3>
+        <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-soft">
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+            Check the
+            <a href={site.tourismOffice.website} target="_blank" rel="noreferrer" class="font-medium text-brand underline">
+              official VISITA advisories
+            </a>
+            before driving. Weekday number coding runs 7 AM–7 PM and applies to tourists.
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+            Pack layers. Days are mild, but nights in December and January drop to 12–15 °C.
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+            Bring a reusable bottle and bag — Baguio restricts single-use plastics.
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+            Carry cash for jeepneys, market stalls and craft booths.
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+            Read the{' '}
+            <a href="/festivals#etiquette" class="font-medium text-brand hover:underline">visitor etiquette guide</a>
+            {' '}before attending a festival or ceremony.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="muted" id="inquiry" eyebrow="Contact form demo" title="Tourism inquiry & visitor feedback">
+    <div class="reveal mt-10 max-w-3xl">
+      <ContactForm />
+    </div>
+  </Section>
+</BaseLayout>
