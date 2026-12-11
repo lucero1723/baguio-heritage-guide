@@ -75,3 +75,4 @@ environment variables.
   appears below the embedded map.
 - Office hours and festival periods can change. Confirm details with official
   city and provincial sources before travel.
+# baguio-city-benguet-summer-capital-cordilleran-craft-guide
