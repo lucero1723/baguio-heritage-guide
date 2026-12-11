@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+
+const categories = [...new Set(landmarks.map((item) => item.category))];
+---
+
+<BaseLayout
+  title="Heritage & Landmarks"
+  description="Eight heritage sites, museums, parks and natural viewpoints across Baguio City and neighbouring Benguet."
+>
+  <PageHeader
+    eyebrow="Heritage & Landmarks"
+    title="The sites that hold Baguio's story"
+    description="Parks laid out from a 1905 city plan, a cathedral that outlasted the war, reconstructed Cordilleran huts, and ridge-line lookouts over the old mining valleys."
+  />
+
+  <Section eyebrow="Catalog" title="Eight places to begin with" description="Grouped by type — parks, museums, churches, streets and viewpoints.">
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {categories.map((category) => <li class="chip">{category}</li>)}
+    </ul>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {landmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index} />)}
+    </div>
+  </Section>
+
+  <Section
+    tone="muted"
+    eyebrow="Find your way"
+    title="Explore Baguio on the map"
+    description="Use the map to get a feel for the city layout. Check current routes and opening details with each site before setting out."
+  >
+    <div class="mt-8 overflow-hidden rounded-3xl border border-line bg-card shadow-sm">
+      <iframe
+        title="OpenStreetMap centered on Baguio City"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=120.568%2C16.395%2C120.613%2C16.433&layer=mapnik&marker=16.4023%2C120.5960"
+        class="h-[24rem] w-full border-0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+    <a
+      href="https://www.openstreetmap.org/?mlat=16.4023&mlon=120.5960#map=14/16.4023/120.5960"
+      target="_blank"
+      rel="noreferrer"
+      class="mt-4 inline-flex text-sm font-semibold text-brand underline underline-offset-4"
+    >
+      Open the map on OpenStreetMap
+    </a>
+    <p class="mt-2 text-xs text-ink-soft">Map data © OpenStreetMap contributors.</p>
+  </Section>
+
+  <Section tone="muted" eyebrow="Visiting well" title="A note on respect">
+    <div class="reveal mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-ink-soft">
+      <p>
+        Several of these sites are living cultural spaces, not backdrops. At Tam-awan Village and the
+        Baguio Museum, ask before photographing elders, weavers or ritual objects. Do not handle
+        heirloom textiles, gongs or bulul figures unless a guide invites you to.
+      </p>
+      <p>
+        Dress modestly inside the Baguio Cathedral, keep voices low in museum galleries, and buy
+        craft directly from the makers where you can — the Easter Weaving Room, Tam-awan's studios
+        and the Mines View carving stalls all sell work made in the Cordillera.
+      </p>
+      <a href="/visit" class="btn btn-primary mt-2">Plan your visit</a>
+    </div>
+  </Section>
+</BaseLayout>
