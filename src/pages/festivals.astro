@@ -5,6 +5,24 @@ import Section from '../components/Section.astro';
 import FestivalCard from '../components/FestivalCard.astro';
 import { festivals } from '../data/festivals.js';
 
+const monthOrder = {
+  January: 1,
+  February: 2,
+  March: 3,
+  April: 4,
+  May: 5,
+  June: 6,
+  July: 7,
+  August: 8,
+  September: 9,
+  October: 10,
+  November: 11,
+  December: 12,
+};
+const calendarFestivals = [...festivals].sort(
+  (first, second) => monthOrder[first.month] - monthOrder[second.month],
+);
+
 const etiquette = [
   {
     title: 'Ask before you photograph',
@@ -49,7 +67,7 @@ const tips = [
   <PageHeader
     eyebrow="Festivals & Cultural Calendar"
     title="A year that blooms, gathers and makes"
-    description="Five annual celebrations shape the highland calendar — from February's flower parades to November's craft festival and December's lanterns."
+    description="Five annual celebrations shape the highland calendar — from February's flower parades and April's arts festival to November's cultural gatherings and December's lanterns."
     photo={festivals[0].photo}
   />
 
@@ -60,7 +78,7 @@ const tips = [
   >
     <nav aria-label="Jump to a festival" class="reveal mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       {
-        festivals.map((festival) => (
+        calendarFestivals.map((festival) => (
           <a
             href={`#${festival.slug}`}
             class="group rounded-2xl border border-line bg-card p-4 transition hover:-translate-y-1 hover:border-brand hover:shadow-md focus-visible:outline-brand"
@@ -74,7 +92,7 @@ const tips = [
     </nav>
 
     <div class="mt-10 grid gap-5">
-      {festivals.map((festival) => <FestivalCard festival={festival} />)}
+      {calendarFestivals.map((festival) => <FestivalCard festival={festival} />)}
     </div>
   </Section>
 
