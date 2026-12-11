@@ -77,3 +77,4 @@ environment variables.
   city and provincial sources before travel.
 # baguio-city-benguet-summer-capital-cordilleran-craft-guide
 # baguio-city-benguet-summer-capital-cordilleran-craft-guide
+# baguio-city-benguet-summer-capital-cordilleran-craft-guide
