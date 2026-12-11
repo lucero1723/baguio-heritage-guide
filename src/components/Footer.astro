@@ -1,0 +1,18 @@
+---
+import { site } from "../data/site.js";
+---
+
+<footer class="border-t border-line bg-pine-950 text-white">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <a class="flex items-center gap-3 font-display text-lg font-bold" href="/" aria-label={`${site.name} home`}>
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-pine-800 text-gold-300" aria-hidden="true">B</span>
+        <span>{site.name}</span>
+      </a>
+      <p class="max-w-md text-sm leading-relaxed text-white/70">{site.tagline}</p>
+    </div>
+    <p class="mt-7 border-t border-white/15 pt-5 text-xs text-white/60">
+      A cultural heritage and visitor guide · Benguet, Philippines
+    </p>
+  </div>
+</footer>

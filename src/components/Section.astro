@@ -1,0 +1,30 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  tone?: 'default' | 'muted';
+  class?: string;
+}
+
+const { id, eyebrow, title, description, tone = 'default', class: className } = Astro.props;
+const hasHeading = Boolean(eyebrow || title || description);
+---
+
+<section id={id} class:list={['py-16 sm:py-20', tone === 'muted' && 'bg-card/70', className]}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    {
+      hasHeading && (
+        <div class="reveal max-w-2xl">
+          {eyebrow && (
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-accent">{eyebrow}</p>
+          )}
+          {title && <h2 class="text-3xl font-bold text-ink sm:text-4xl">{title}</h2>}
+          {description && <p class="mt-4 text-base leading-relaxed text-ink-soft">{description}</p>}
+        </div>
+      )
+    }
+    <slot />
+  </div>
+</section>
