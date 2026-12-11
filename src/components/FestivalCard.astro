@@ -1,0 +1,69 @@
+---
+const tones = {
+  pine: 'bg-pine-500/12 text-pine-700 dark:text-pine-300',
+  clay: 'bg-clay-500/12 text-clay-700 dark:text-clay-300',
+  gold: 'bg-gold-500/16 text-gold-800 dark:text-gold-300',
+};
+
+interface Props {
+  festival: {
+    name: string;
+    month: string;
+    season: string;
+    location: string;
+    summary: string;
+    highlights?: string[];
+    tone?: string;
+    photo?: {
+      src: string;
+      alt: string;
+      photographer: string;
+      source: string;
+      license: string;
+      licenseUrl: string;
+    };
+  };
+}
+
+const { festival } = Astro.props;
+const toneClass = tones[festival.tone] ?? tones.pine;
+---
+
+<article class="reveal grid gap-5 rounded-3xl border border-line bg-card p-6 shadow-sm transition duration-300 hover:shadow-lg sm:grid-cols-[minmax(0,9rem)_1fr] sm:p-7">
+  {
+    festival.photo && (
+      <figure class="overflow-hidden rounded-2xl sm:col-span-2">
+        <img
+          src={festival.photo.src}
+          alt={festival.photo.alt}
+          class="h-52 w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="bg-page px-3 py-2 text-[10px] text-ink-soft">
+          Photo: <a href={festival.photo.source} target="_blank" rel="noreferrer" class="underline">{festival.photo.photographer}</a>
+          · <a href={festival.photo.licenseUrl} target="_blank" rel="noreferrer" class="underline">{festival.photo.license}</a>
+          · Wikimedia Commons
+        </figcaption>
+      </figure>
+    )
+  }
+  <div class:list={['flex flex-col items-center justify-center rounded-2xl px-4 py-5 text-center', toneClass]}>
+    <span class="font-display text-2xl font-bold leading-tight">{festival.month}</span>
+    <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] opacity-80">{festival.season}</span>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-bold text-ink">{festival.name}</h3>
+    <p class="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-ink-soft">{festival.location}</p>
+    <p class="mt-3 text-sm leading-relaxed text-ink-soft">{festival.summary}</p>
+
+    {festival.highlights && (
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        {festival.highlights.map((item) => (
+          <li class="chip">{item}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>

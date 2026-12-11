@@ -1,0 +1,93 @@
+---
+const tones = {
+  pine: 'from-pine-500 via-pine-700 to-pine-950',
+  clay: 'from-clay-500 via-clay-700 to-clay-900',
+  gold: 'from-gold-500 via-gold-700 to-pine-950',
+  dusk: 'from-pine-600 via-slate-700 to-slate-950',
+};
+
+interface Props {
+  landmark: {
+    name: string;
+    category: string;
+    location: string;
+    summary: string;
+    highlights?: string[];
+    tone?: string;
+    photo?: {
+      src: string;
+      alt: string;
+      photographer: string;
+      source: string;
+      license: string;
+      licenseUrl: string;
+    };
+  };
+  index?: number;
+}
+
+const { landmark, index = 0 } = Astro.props;
+const toneClass = tones[landmark.tone] ?? tones.pine;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<article class="reveal group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+  {
+    landmark.photo ? (
+      <figure class="relative aspect-[16/10] overflow-hidden bg-pine-100">
+        <img
+          src={landmark.photo.src}
+          alt={landmark.photo.alt}
+          class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="absolute left-4 top-4 rounded-full bg-black/65 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+          {landmark.category}
+        </span>
+        <figcaption class="absolute inset-x-0 bottom-0 bg-black/70 px-3 py-2 text-[10px] leading-relaxed text-white">
+          Photo: <a href={landmark.photo.source} target="_blank" rel="noreferrer" class="underline">{landmark.photo.photographer}</a>
+          · <a href={landmark.photo.licenseUrl} target="_blank" rel="noreferrer" class="underline">{landmark.photo.license}</a>
+          · Wikimedia Commons
+        </figcaption>
+      </figure>
+    ) : (
+      <div class:list={['relative aspect-[16/10] overflow-hidden bg-gradient-to-br', toneClass]}>
+        <span class="absolute left-4 top-4 rounded-full bg-black/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+          {landmark.category}
+        </span>
+        <svg
+          class="absolute inset-x-0 bottom-0 h-1/2 w-full text-black/25"
+          viewBox="0 0 400 120"
+          preserveAspectRatio="none"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M0 120 L58 62 L112 96 L188 34 L262 92 L324 54 L400 120 Z"></path>
+        </svg>
+      </div>
+    )
+  }
+
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <h3 class="text-xl font-bold text-ink">{landmark.name}</h3>
+
+    <p class="flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-ink-soft">
+      <svg class="h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+      {landmark.location}
+    </p>
+
+    <p class="text-sm leading-relaxed text-ink-soft">{landmark.summary}</p>
+
+    {landmark.highlights && (
+      <ul class="mt-auto flex flex-wrap gap-1.5 pt-3">
+        {landmark.highlights.map((item) => (
+          <li class="chip">{item}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>

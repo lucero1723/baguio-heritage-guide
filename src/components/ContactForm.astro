@@ -1,0 +1,168 @@
+---
+const topics = [
+  'General visitor inquiry',
+  'Festival schedule & dates',
+  'Accessibility & mobility needs',
+  'Guide, weaver or artisan contact',
+  'Feedback on this guide',
+];
+---
+
+<form
+  data-contact-form
+  class="rounded-3xl border border-line bg-card p-6 shadow-sm sm:p-8"
+  aria-labelledby="contact-form-heading"
+>
+  <h2 id="contact-form-heading" class="text-2xl font-bold text-ink">Tourism inquiry &amp; visitor feedback</h2>
+  <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+    Preview the inquiry form and tell us what should be added to this guide. This demo does not send
+    or store messages. Fields marked with an asterisk (*) are required.
+  </p>
+
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    <div class="sm:col-span-1">
+      <label for="name" class="mb-1.5 block text-sm font-semibold text-ink">
+        Full name <span class="text-accent" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        minlength="2"
+        maxlength="80"
+        class="field"
+        placeholder="Juan dela Cruz"
+        aria-describedby="name-hint"
+      />
+      <p id="name-hint" class="mt-1.5 text-xs text-ink-soft">How should we address you?</p>
+    </div>
+
+    <div class="sm:col-span-1">
+      <label for="email" class="mb-1.5 block text-sm font-semibold text-ink">
+        Email address <span class="text-accent" aria-hidden="true">*</span>
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        maxlength="120"
+        class="field"
+        placeholder="you@example.com"
+        aria-describedby="email-hint"
+      />
+      <p id="email-hint" class="mt-1.5 text-xs text-ink-soft">This demo does not use or save your email.</p>
+    </div>
+
+    <div class="sm:col-span-1">
+      <label for="origin" class="mb-1.5 block text-sm font-semibold text-ink">Where are you travelling from?</label>
+      <input
+        id="origin"
+        name="origin"
+        type="text"
+        autocomplete="address-level2"
+        maxlength="80"
+        class="field"
+        placeholder="Manila, Philippines"
+      />
+    </div>
+
+    <div class="sm:col-span-1">
+      <label for="topic" class="mb-1.5 block text-sm font-semibold text-ink">
+        Topic <span class="text-accent" aria-hidden="true">*</span>
+      </label>
+      <select id="topic" name="topic" required class="field">
+        <option value="">Select a topic…</option>
+        {topics.map((topic) => <option value={topic}>{topic}</option>)}
+      </select>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="message" class="mb-1.5 block text-sm font-semibold text-ink">
+        Message <span class="text-accent" aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id="message"
+        name="message"
+        required
+        rows="5"
+        minlength="20"
+        maxlength="1000"
+        class="field resize-y"
+        placeholder="Tell us about your trip, your question, or your feedback…"
+        aria-describedby="message-hint"
+      ></textarea>
+      <p id="message-hint" class="mt-1.5 text-xs text-ink-soft">Between 20 and 1000 characters.</p>
+    </div>
+
+    {/* Honeypot — hidden from humans and assistive tech, catches naive bots */}
+    <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="mt-6 flex items-start gap-3">
+    <input
+      id="consent"
+      name="consent"
+      type="checkbox"
+      required
+      class="mt-1 h-4 w-4 shrink-0 rounded border-line text-brand focus:ring-brand"
+    />
+    <label for="consent" class="text-sm leading-relaxed text-ink-soft">
+      I understand this demo form does not send or store submissions. <span class="text-accent" aria-hidden="true">*</span>
+    </label>
+  </div>
+
+  <div class="mt-7 flex flex-wrap items-center gap-4">
+    <button type="submit" class="btn btn-primary">Submit demo inquiry</button>
+    <p class="text-xs text-ink-soft">
+      Demo only: this form does not send messages. Use the
+      <a href="https://visita.baguio.gov.ph/" target="_blank" rel="noreferrer" class="font-semibold text-brand underline">
+        official Baguio VISITA portal
+      </a>
+      for current tourism contacts.
+    </p>
+  </div>
+
+  <p
+    data-form-status
+    role="status"
+    aria-live="polite"
+    class="mt-4 hidden rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-sm font-medium text-ink"
+  ></p>
+</form>
+
+<script>
+  const form = document.querySelector('[data-contact-form]');
+
+  if (form) {
+    const status = form.querySelector('[data-form-status]');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      // Honeypot: silently drop bot submissions
+      const trap = form.querySelector('[name="website"]');
+      if (trap && trap.value.trim() !== '') return;
+
+      // Native constraint validation first
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (status) {
+        status.textContent =
+          'This demonstration does not send or store form submissions. Use the official Baguio VISITA portal for current tourism contacts.';
+        status.classList.remove('hidden');
+      }
+
+      status?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+  }
+</script>
