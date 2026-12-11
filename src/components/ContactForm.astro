@@ -1,22 +1,17 @@
 ---
-const topics = [
-  'General visitor inquiry',
-  'Festival schedule & dates',
-  'Accessibility & mobility needs',
-  'Guide, weaver or artisan contact',
-  'Feedback on this guide',
-];
+import { contactTopics } from '../lib/contact.js';
 ---
 
 <form
-  data-contact-form
+  action="/api/contact"
+  method="post"
   class="rounded-3xl border border-line bg-card p-6 shadow-sm sm:p-8"
   aria-labelledby="contact-form-heading"
 >
   <h2 id="contact-form-heading" class="text-2xl font-bold text-ink">Tourism inquiry &amp; visitor feedback</h2>
   <p class="mt-2 text-sm leading-relaxed text-ink-soft">
-    Preview the inquiry form and tell us what should be added to this guide. This demo does not send
-    or store messages. Fields marked with an asterisk (*) are required.
+    Send a question or feedback to the guide's tourism contact. Fields marked with an asterisk (*) are required.
+    Do not include sensitive personal information.
   </p>
 
   <div class="mt-6 grid gap-5 sm:grid-cols-2">
@@ -49,12 +44,12 @@ const topics = [
         type="email"
         required
         autocomplete="email"
-        maxlength="120"
+        maxlength="254"
         class="field"
         placeholder="you@example.com"
         aria-describedby="email-hint"
       />
-      <p id="email-hint" class="mt-1.5 text-xs text-ink-soft">This demo does not use or save your email.</p>
+      <p id="email-hint" class="mt-1.5 text-xs text-ink-soft">We use this address only to reply to your inquiry.</p>
     </div>
 
     <div class="sm:col-span-1">
@@ -76,7 +71,7 @@ const topics = [
       </label>
       <select id="topic" name="topic" required class="field">
         <option value="">Select a topic…</option>
-        {topics.map((topic) => <option value={topic}>{topic}</option>)}
+        {contactTopics.map((topic) => <option value={topic}>{topic}</option>)}
       </select>
     </div>
 
@@ -114,55 +109,18 @@ const topics = [
       class="mt-1 h-4 w-4 shrink-0 rounded border-line text-brand focus:ring-brand"
     />
     <label for="consent" class="text-sm leading-relaxed text-ink-soft">
-      I understand this demo form does not send or store submissions. <span class="text-accent" aria-hidden="true">*</span>
+      I agree to send this inquiry to the guide's tourism contact by email. <span class="text-accent" aria-hidden="true">*</span>
     </label>
   </div>
 
   <div class="mt-7 flex flex-wrap items-center gap-4">
-    <button type="submit" class="btn btn-primary">Submit demo inquiry</button>
+    <button type="submit" class="btn btn-primary">Send inquiry</button>
     <p class="text-xs text-ink-soft">
-      Demo only: this form does not send messages. Use the
+      For official visitor updates, use the
       <a href="https://visita.baguio.gov.ph/" target="_blank" rel="noreferrer" class="font-semibold text-brand underline">
-        official Baguio VISITA portal
+        Baguio VISITA portal
       </a>
-      for current tourism contacts.
+      .
     </p>
   </div>
-
-  <p
-    data-form-status
-    role="status"
-    aria-live="polite"
-    class="mt-4 hidden rounded-xl border border-brand/40 bg-brand/10 px-4 py-3 text-sm font-medium text-ink"
-  ></p>
 </form>
-
-<script>
-  const form = document.querySelector('[data-contact-form]');
-
-  if (form) {
-    const status = form.querySelector('[data-form-status]');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      // Honeypot: silently drop bot submissions
-      const trap = form.querySelector('[name="website"]');
-      if (trap && trap.value.trim() !== '') return;
-
-      // Native constraint validation first
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      if (status) {
-        status.textContent =
-          'This demonstration does not send or store form submissions. Use the official Baguio VISITA portal for current tourism contacts.';
-        status.classList.remove('hidden');
-      }
-
-      status?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    });
-  }
-</script>

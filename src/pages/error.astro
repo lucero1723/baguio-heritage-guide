@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="Inquiry not sent"
+  description="There was a problem sending your Baguio visitor inquiry."
+>
+  <PageHeader
+    eyebrow="Tourism inquiry"
+    title="We couldn't send your message"
+    description="The form was not sent. Please check the required fields and try again. If the problem continues, use the official visitor portal."
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <a href="/visit#inquiry" class="btn btn-primary">Review the inquiry form</a>
+    <a
+      href="https://visita.baguio.gov.ph/"
+      target="_blank"
+      rel="noreferrer"
+      class="btn btn-outline ml-2"
+    >Visit the official Baguio VISITA portal</a>
+  </section>
+</BaseLayout>

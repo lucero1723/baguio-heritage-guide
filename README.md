@@ -26,7 +26,7 @@ npm run preview
 - `/` — destination overview and featured highlights
 - `/landmarks` — eight heritage places with photos and an OpenStreetMap view
 - `/festivals` — annual Baguio and Benguet events, etiquette, and travel tips
-- `/visit` — transport, seasonal guidance, tourism office hours, and an accessible inquiry form
+- `/visit` — transport, seasonal guidance, tourism office hours, and an email inquiry form
 
 ## Project structure
 
@@ -40,11 +40,36 @@ src/
 └── styles/       Tailwind v4 theme and semantic design tokens
 ```
 
+## Resend contact form
+
+The inquiry form sends messages through Resend. Configure these server-only
+environment variables before testing or deploying:
+
+```text
+RESEND_API_KEY=re_...
+CONTACT_TO_EMAIL=the-inbox-that-should-receive-inquiries@example.com
+RESEND_FROM_EMAIL=no-reply@your-verified-domain.example
+```
+
+For local development, copy `.env.example` to `.env` and replace the
+placeholders. Never commit `.env` or paste a real API key into source control.
+In Vercel, add all three values under **Project Settings → Environment
+Variables** for the environments you deploy, then redeploy. The sender address
+must use a domain verified with Resend. The API validates all submitted fields
+and includes a hidden honeypot; successful requests redirect to `/thanks`, and
+validation or delivery failures redirect to `/error`. The form sends the
+message to `CONTACT_TO_EMAIL` and uses the visitor's address only as `Reply-To`.
+
+The project is configured for static pages plus the on-demand `/api/contact`
+endpoint using the Vercel adapter. Keep this bonus work on its feature branch
+until delivery has been verified with your own Resend account and Vercel
+environment variables.
+
 ## Notes
 
-- The contact form is a client-side demonstration. It validates fields but
-  does not send or store submissions; current visitor contacts are linked to
-  the official [Baguio VISITA portal](https://visita.baguio.gov.ph/).
+- Visitor messages are emailed to the configured site contact; do not submit
+  sensitive personal information. For official visitor updates, use the
+  [Baguio VISITA portal](https://visita.baguio.gov.ph/).
 - Landmark and festival photo captions link to each Wikimedia Commons source
   and its license. The map is provided by OpenStreetMap; map data attribution
   appears below the embedded map.

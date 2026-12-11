@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout
+  title="Inquiry sent"
+  description="Your Baguio visitor inquiry has been sent to the guide's tourism contact."
+>
+  <PageHeader
+    eyebrow="Tourism inquiry"
+    title="Thank you for reaching out"
+    description="Your message was sent to the guide's tourism contact. They can reply to the email address you provided."
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <a href="/" class="btn btn-primary">Return to the home page</a>
+    <a href="/visit" class="btn btn-outline ml-2">Back to the visitor guide</a>
+  </section>
+</BaseLayout>
