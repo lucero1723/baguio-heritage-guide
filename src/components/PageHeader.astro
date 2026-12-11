@@ -37,7 +37,7 @@ const { eyebrow, title, description, photo } = Astro.props;
   </div>
   {photo && (
     <p class="absolute bottom-3 right-4 z-10 max-w-[90%] text-right text-[10px] text-white/80">
-      Festival photo:
+      Photo:
       <a href={photo.source} target="_blank" rel="noreferrer" class="underline underline-offset-2">{photo.photographer}</a>
       · <a href={photo.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-2">{photo.license}</a>
     </p>

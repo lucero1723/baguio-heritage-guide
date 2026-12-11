@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site.js';
+import { landmarks } from '../data/landmarks.js';
 
 const gettingThere = [
   {
@@ -29,6 +30,7 @@ const bestMonths = [
   { months: 'February', label: 'Panagbenga', note: 'Peak festival month. Book early, expect crowds and road closures — and the best flower displays of the year.' },
   { months: 'Jun – Oct', label: 'Wet season', note: 'Afternoon downpours and the wettest stretch is July to August. Fewer crowds, lower rates, pack rain gear.' },
 ];
+const headerPhoto = landmarks.find((item) => item.slug === 'mines-view-park')?.photo;
 ---
 
 <BaseLayout
@@ -39,6 +41,7 @@ const bestMonths = [
     eyebrow="Visitor Guide & Tourism Desk"
     title="Practical details for the climb up"
     description="Transport, seasons, indicative office hours, and the official portal for current tourism contacts — everything that is easier to know before you arrive."
+    photo={headerPhoto}
   />
 
   <Section eyebrow="Practical information" title="How to get there">

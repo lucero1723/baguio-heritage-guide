@@ -6,6 +6,7 @@ import LandmarkCard from '../components/LandmarkCard.astro';
 import { landmarks } from '../data/landmarks.js';
 
 const categories = [...new Set(landmarks.map((item) => item.category))];
+const headerPhoto = landmarks.find((item) => item.slug === 'baguio-cathedral')?.photo;
 ---
 
 <BaseLayout
@@ -16,6 +17,7 @@ const categories = [...new Set(landmarks.map((item) => item.category))];
     eyebrow="Heritage & Landmarks"
     title="The sites that hold Baguio's story"
     description="Parks laid out from a 1905 city plan, a cathedral that outlasted the war, reconstructed Cordilleran huts, and ridge-line lookouts over the old mining valleys."
+    photo={headerPhoto}
   />
 
   <Section eyebrow="Catalog" title="Eight places to begin with" description="Grouped by type — parks, museums, churches, streets and viewpoints.">
