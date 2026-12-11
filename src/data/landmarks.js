@@ -85,6 +85,14 @@ export const landmarks = [
     highlights: ['Itogon valley view', 'Souvenir stalls', 'Woodcraft carving', 'Cool morning fog'],
     tone: 'pine',
     featured: false,
+    photo: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/MinesView_observation_deck_4.jpg/960px-MinesView_observation_deck_4.jpg',
+      alt: 'Observation deck at Mines View Park overlooking the Cordillera',
+      photographer: 'JasDolt',
+      source: 'https://commons.wikimedia.org/wiki/File:MinesView_observation_deck_4.jpg',
+      license: 'CC0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
   },
   {
     slug: 'camp-john-hay',
@@ -96,6 +104,14 @@ export const landmarks = [
     highlights: ['Bell House', 'Cemetery of Negativism', 'Forest eco-trail', 'History trail'],
     tone: 'pine',
     featured: false,
+    photo: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Camp_John_Hay_Welcome_Marker%2C_Baguio%2C_Jul_2025.jpg/960px-Camp_John_Hay_Welcome_Marker%2C_Baguio%2C_Jul_2025.jpg',
+      alt: 'Welcome marker at Camp John Hay in Baguio',
+      photographer: 'Ralff Nestor Nacor',
+      source: 'https://commons.wikimedia.org/wiki/File:Camp_John_Hay_Welcome_Marker,_Baguio,_Jul_2025.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
   },
   {
     slug: 'session-road',
@@ -107,6 +123,14 @@ export const landmarks = [
     highlights: ['Art Deco buildings', 'Baguio public market', 'Street food', 'Session Road in Bloom'],
     tone: 'clay',
     featured: false,
+    photo: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Magsaysay_Ave_x_Session_Road%2C_Baguio_City%2C_Feb_2025.jpg/960px-Magsaysay_Ave_x_Session_Road%2C_Baguio_City%2C_Feb_2025.jpg',
+      alt: 'Session Road intersection with Magsaysay Avenue in Baguio',
+      photographer: 'Ralff Nestor Nacor',
+      source: 'https://commons.wikimedia.org/wiki/File:Magsaysay_Ave_x_Session_Road,_Baguio_City,_Feb_2025.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
   },
   {
     slug: 'baguio-museum',
@@ -118,5 +142,13 @@ export const landmarks = [
     highlights: ['Bulul & textiles', 'Cordillera ethnography', 'WWII gallery', 'Rotating exhibits'],
     tone: 'gold',
     featured: false,
+    photo: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Baguio_Museum_interior_01.jpg/960px-Baguio_Museum_interior_01.jpg',
+      alt: 'Interior gallery on the second floor of Baguio Museum',
+      photographer: 'Teemu Väisänen',
+      source: 'https://commons.wikimedia.org/wiki/File:Baguio_Museum_interior_01.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
   },
 ];
