@@ -1,16 +1,175 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
+import { site } from '../data/site.js';
+
+const featuredLandmarks = landmarks.filter((item) => item.featured).slice(0, 3);
+const featuredFestivals = festivals.slice(0, 2);
+
+const stats = [
+  { value: '1,500 m', label: 'Average elevation' },
+  { value: '8', label: 'Heritage sites catalogued' },
+  { value: '5', label: 'Annual festivals charted' },
+  { value: '15–23 °C', label: 'Typical daytime range' },
+];
+
+const explore = [
+  {
+    href: '/landmarks',
+    number: '01',
+    title: 'Heritage & Landmarks',
+    body: 'From Burnham\'s 1905 hill-station plan to reconstructed Cordilleran huts at Tam-awan — the places that carry Baguio\'s story.',
+    cta: 'Browse the catalog',
+  },
+  {
+    href: '/festivals',
+    number: '02',
+    title: 'Festivals & Cultural Calendar',
+    body: 'Panagbenga\'s flower floats, Benguet\'s Adivay gathering, and the craft festivals that fill the highland year.',
+    cta: 'See the calendar',
+  },
+  {
+    href: '/visit',
+    number: '03',
+    title: 'Visitor Guide & Tourism Desk',
+    body: 'How to get up the mountain, when to come, what to pack — plus the official portal for current tourism information.',
+    cta: 'Plan your visit',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Baguio City, Benguet — Summer Capital & Cordilleran Craft Guide"
+  description={site.description}
+>
+  <!-- 1. Full-width hero -->
+  <section
+    data-hero
+    class="relative isolate overflow-hidden bg-gradient-to-b from-pine-900 via-pine-800 to-pine-950 text-white"
+  >
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(233,179,42,0.26),transparent_62%)]"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 pb-44 pt-20 sm:px-6 sm:pb-56 sm:pt-28 lg:px-8">
+      <p data-hero-eyebrow class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-300">
+        {site.region}
+      </p>
+
+      <h1 data-hero-title class="mt-5 max-w-3xl text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">
+        Baguio City
+      </h1>
+
+      <p data-hero-tagline class="mt-5 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">
+        Summer Capital &amp; Cordilleran Craft Guide.
+      </p>
+
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a data-hero-cta href="/landmarks" class="btn btn-primary">Explore the landmarks</a>
+        <a data-hero-cta href="/visit" class="btn btn-light">Plan your visit</a>
+      </div>
+    </div>
+
+    <div data-hero-art class="pointer-events-none absolute inset-x-0 bottom-0">
+      <svg class="block h-36 w-full sm:h-52" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="#0f2118"
+          opacity="0.6"
+          d="M0 190 L180 88 L320 168 L470 68 L640 178 L780 108 L940 198 L1120 118 L1280 188 L1440 108 L1440 260 L0 260 Z"
+        />
+        <path
+          fill="#0b1a12"
+          d="M0 228 L140 158 L300 218 L440 148 L600 224 L760 168 L920 234 L1080 174 L1240 228 L1380 188 L1440 214 L1440 260 L0 260 Z"
+        />
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. Destination overview -->
+  <Section
+    id="overview"
+    eyebrow="Destination overview"
+    title="A hill station that became a culture"
+    description="Baguio grew as an American-era hill station at around 1,500 metres, on ancestral Ibaloi land in the Cordillera. Its layers of Indigenous culture, colonial-era planning, and contemporary creativity shape a city unlike anywhere else in the Philippines."
+  >
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div class="reveal space-y-4 text-base leading-relaxed text-ink-soft">
+        <p>
+          Walk down Session Road and you pass Art Deco shopfronts, market stairways and a cathedral
+          that endured the 1945 bombing. Climb to Pinsao and you reach Tam-awan Village, where Ifugao and
+          Kankanaey huts have been rebuilt around working art galleries. Drive out to Asin Road and
+          you find BenCab Museum hanging over the Bued River gorge.
+        </p>
+        <p>
+          The city's calendar is just as layered: February belongs to <strong class="text-ink">Panagbenga</strong>,
+          November to Benguet's <strong class="text-ink">Adivay</strong> and Baguio's own craft festival
+          <strong class="text-ink">iBagiw</strong>, December to <strong class="text-ink">Silahis ng Pasko</strong>.
+          This guide collects the landmarks, the festivals and the practical details you need to move
+          through them respectfully.
+        </p>
+      </div>
+
+      <dl class="reveal grid grid-cols-2 gap-4">
+        {
+          stats.map((stat) => (
+            <div class="rounded-2xl border border-line bg-card p-5">
+              <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{stat.label}</dt>
+              <dd class="mt-2 font-display text-2xl font-bold text-brand">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </Section>
+
+  <!-- 3. Featured highlights preview -->
+  <Section
+    tone="muted"
+    eyebrow="Featured highlights"
+    title="Three places to start with"
+    description="Pulled from the full heritage catalog — one park, one living art village, one museum."
+  >
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featuredLandmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index} />)}
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      {featuredFestivals.map((festival) => <FestivalCard festival={festival} />)}
+    </div>
+
+    <div class="mt-10">
+      <a href="/landmarks" class="btn btn-outline">See all {landmarks.length} heritage sites</a>
+    </div>
+  </Section>
+
+  <!-- 4. Navigation prompt -->
+  <Section
+    eyebrow="Keep exploring"
+    title="Three pages, three ways into the highlands"
+  >
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        explore.map((item) => (
+          <a
+            href={item.href}
+            class="reveal group flex h-full flex-col rounded-3xl border border-line bg-card p-7 transition duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-xl"
+          >
+            <span class="font-display text-3xl font-bold text-brand/35 transition-colors group-hover:text-brand">
+              {item.number}
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-ink">{item.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+              {item.cta}
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>
