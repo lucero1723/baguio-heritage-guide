@@ -76,3 +76,4 @@ environment variables.
 - Office hours and festival periods can change. Confirm details with official
   city and provincial sources before travel.
 # baguio-city-benguet-summer-capital-cordilleran-craft-guide
+# baguio-city-benguet-summer-capital-cordilleran-craft-guide
