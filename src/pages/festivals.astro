@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals.js';
+
+const etiquette = [
+  {
+    title: 'Ask before you photograph',
+    body: 'Elders in traditional attire, ritual practitioners and children are not exhibits. A raised hand and a smile is enough to ask — and accept a "no" gracefully.',
+  },
+  {
+    title: 'Never touch the regalia',
+    body: 'Woven blankets, beadwork, gongs and bulul figures are often heirlooms. Look closely, keep hands behind your back, and let a guide handle anything that needs handling.',
+  },
+  {
+    title: 'Stay out of the parade route',
+    body: 'Panagbenga marshals clear the street for a reason. Watch from behind the barriers, keep children close, and never step onto a float to pose.',
+  },
+  {
+    title: 'Mind the sacred moments',
+    body: 'A cañao or a blessing is a ceremony, not a photo opportunity. If you are welcomed to observe, stay quiet, stay at the edge, and do not film unless invited.',
+  },
+  {
+    title: 'Use "po" and "opo"',
+    body: 'Address elders as "Apo" and add "po" when speaking to them. It is a small courtesy that changes how people receive you in the Cordillera.',
+  },
+  {
+    title: 'Carry your own kit',
+    body: 'Baguio restricts single-use plastics. Bring a reusable bottle and bag, and take your trash down the mountain with you.',
+  },
+];
+
+const tips = [
+  'Book accommodation two to three months ahead for Panagbenga (February) — the city fills up.',
+  'Expect road closures and heavy foot traffic on Session Road during parade weekends; walk or use the jeepney network instead.',
+  'Nights drop to 12–15 °C in December and January. Bring a real jacket, not just a shirt.',
+  'Carry cash for market stalls, jeepneys and craft booths; not every vendor takes cards.',
+  'Check the city\'s visitor registration requirements before you travel — rules change by season.',
+  'Festival dates shift each year. Confirm with the tourism office before booking anything non-refundable.',
+];
+---
+
+<BaseLayout
+  title="Festivals & Cultural Calendar"
+  description="Panagbenga, Adivay, iBagiw, Tam-awan Arts Festival and Silahis ng Pasko — Baguio and Benguet's annual cultural calendar, plus visitor etiquette and travel tips."
+>
+  <PageHeader
+    eyebrow="Festivals & Cultural Calendar"
+    title="A year that blooms, gathers and makes"
+    description="Five annual celebrations shape the highland calendar — from February's flower parades to November's craft festival and December's lanterns."
+  />
+
+  <Section
+    eyebrow="The calendar"
+    title="Five festivals worth planning around"
+    description="Dates shift year to year. Treat the months below as the reliable window, then confirm the exact days with the tourism office."
+  >
+    <div class="mt-10 grid gap-5">
+      {festivals.map((festival) => <FestivalCard festival={festival} />)}
+    </div>
+  </Section>
+
+  <Section
+    tone="muted"
+    id="etiquette"
+    eyebrow="Visitor etiquette"
+    title="How to show up well"
+    description="Baguio's festivals are community events before they are tourist events. These six habits will keep you welcome."
+  >
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        etiquette.map((item, index) => (
+          <div class="reveal rounded-2xl border border-line bg-card p-6">
+            <span class="font-display text-2xl font-bold text-brand/40">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-3 text-lg font-bold text-ink">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-soft">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section eyebrow="Travel tips" title="Before you book">
+    <ul class="reveal mt-8 grid gap-3 md:grid-cols-2">
+      {
+        tips.map((tip) => (
+          <li class="flex items-start gap-3 rounded-2xl border border-line bg-card p-4">
+            <span class="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/15 text-brand" aria-hidden="true">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+              </svg>
+            </span>
+            <span class="text-sm leading-relaxed text-ink-soft">{tip}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a href="/visit" class="btn btn-primary mt-10">Practical visitor information</a>
+  </Section>
+</BaseLayout>
