@@ -78,3 +78,4 @@ environment variables.
 # baguio-city-benguet-summer-capital-cordilleran-craft-guide
 # baguio-city-benguet-summer-capital-cordilleran-craft-guide
 # baguio-city-benguet-summer-capital-cordilleran-craft-guide
+# baguio-city-benguet-summer-capital-cordilleran-craft-guide
