@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (persisted via localStorage in BaseLayout) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens: raw palette ---------- */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Cordillera pine */
+  --color-pine-50: #f2f8f3;
+  --color-pine-100: #e0efe3;
+  --color-pine-200: #c2dfc9;
+  --color-pine-300: #97c7a4;
+  --color-pine-400: #67a87b;
+  --color-pine-500: #458b5c;
+  --color-pine-600: #337048;
+  --color-pine-700: #2a5a3b;
+  --color-pine-800: #244831;
+  --color-pine-900: #1e3b29;
+  --color-pine-950: #0f2118;
+
+  /* Woven clay / terracotta */
+  --color-clay-50: #fdf4f1;
+  --color-clay-100: #fbe6df;
+  --color-clay-200: #f7cbbd;
+  --color-clay-300: #f0a691;
+  --color-clay-400: #e57a5c;
+  --color-clay-500: #d7573b;
+  --color-clay-600: #c03f26;
+  --color-clay-700: #a03220;
+  --color-clay-800: #842c1f;
+  --color-clay-900: #6d291e;
+
+  /* Benguet gold */
+  --color-gold-50: #fdf8e9;
+  --color-gold-100: #faf0c8;
+  --color-gold-200: #f5df90;
+  --color-gold-300: #efc850;
+  --color-gold-400: #e9b32a;
+  --color-gold-500: #d99a17;
+  --color-gold-600: #bc7611;
+  --color-gold-700: #965312;
+  --color-gold-800: #7c4315;
+  --color-gold-900: #693917;
+
+  /* Warm paper */
+  --color-sand-50: #fbf8f2;
+  --color-sand-100: #f5efe3;
+  --color-sand-200: #eae0cc;
+  --color-sand-300: #dcccb0;
+  --color-sand-400: #c9b08c;
+}
+
+/* ---------- Semantic tokens (flip in dark mode) ---------- */
+:root {
+  color-scheme: light;
+  --page: #fbf8f2;
+  --card: #ffffff;
+  --ink: #17251d;
+  --ink-soft: #55655b;
+  --line: #e4ddce;
+  --brand: #2f6b4f;
+  --on-brand: #ffffff;
+  --accent: #b4432c;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #0d1613;
+  --card: #15211c;
+  --ink: #edf3ee;
+  --ink-soft: #a3b8ac;
+  --line: #26382f;
+  --brand: #82c9a4;
+  --on-brand: #08150e;
+  --accent: #f0917a;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.925rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: transform 0.18s ease, background-color 0.18s ease,
+      color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-primary {
+    background: var(--brand);
+    color: var(--on-brand);
+    box-shadow: 0 12px 26px -14px color-mix(in oklab, var(--brand) 80%, transparent);
+  }
+  .btn-primary:hover { background: color-mix(in oklab, var(--brand) 85%, black); }
+
+  .btn-outline {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+
+  .btn-light {
+    border: 1px solid rgb(255 255 255 / 0.45);
+    color: #fff;
+  }
+  .btn-light:hover { background: rgb(255 255 255 / 0.12); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    padding: 0.25rem 0.7rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.85rem;
+    border: 1px solid var(--line);
+    background: var(--page);
+    padding: 0.72rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field::placeholder { color: color-mix(in oklab, var(--ink-soft) 75%, transparent); }
+  .field:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 25%, transparent);
+  }
+}
+
+/* ---------- Utilities that must always ship ---------- */
+.scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  pointer-events: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 0.65rem 1.1rem;
+  border-radius: 0 0 0.6rem 0;
+  font-weight: 600;
+}
+.skip-link:focus { left: 0; }
