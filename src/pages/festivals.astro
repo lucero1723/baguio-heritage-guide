@@ -50,6 +50,7 @@ const tips = [
     eyebrow="Festivals & Cultural Calendar"
     title="A year that blooms, gathers and makes"
     description="Five annual celebrations shape the highland calendar — from February's flower parades to November's craft festival and December's lanterns."
+    photo={festivals[0].photo}
   />
 
   <Section
@@ -57,6 +58,21 @@ const tips = [
     title="Five festivals worth planning around"
     description="Dates shift year to year. Treat the months below as the reliable window, then confirm the exact days with the tourism office."
   >
+    <nav aria-label="Jump to a festival" class="reveal mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        festivals.map((festival) => (
+          <a
+            href={`#${festival.slug}`}
+            class="group rounded-2xl border border-line bg-card p-4 transition hover:-translate-y-1 hover:border-brand hover:shadow-md focus-visible:outline-brand"
+          >
+            <span class="block text-xs font-semibold uppercase tracking-[0.15em] text-accent">{festival.month}</span>
+            <span class="mt-2 block text-sm font-bold leading-snug text-ink group-hover:text-brand">{festival.name}</span>
+            <span class="mt-1 block text-xs text-ink-soft">{festival.season}</span>
+          </a>
+        ))
+      }
+    </nav>
+
     <div class="mt-10 grid gap-5">
       {festivals.map((festival) => <FestivalCard festival={festival} />)}
     </div>

@@ -7,6 +7,7 @@ const tones = {
 
 interface Props {
   festival: {
+    slug: string;
     name: string;
     month: string;
     season: string;
@@ -29,7 +30,7 @@ const { festival } = Astro.props;
 const toneClass = tones[festival.tone] ?? tones.pine;
 ---
 
-<article class="reveal grid gap-5 rounded-3xl border border-line bg-card p-6 shadow-sm transition duration-300 hover:shadow-lg sm:grid-cols-[minmax(0,9rem)_1fr] sm:p-7">
+<article id={festival.slug} class="reveal scroll-mt-24 grid gap-5 rounded-3xl border border-line bg-card p-6 shadow-sm transition duration-300 hover:shadow-lg sm:grid-cols-[minmax(0,9rem)_1fr] sm:p-7">
   {
     festival.photo && (
       <figure class="overflow-hidden rounded-2xl sm:col-span-2">

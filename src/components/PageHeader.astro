@@ -3,16 +3,43 @@ interface Props {
 	eyebrow: string;
 	title: string;
 	description: string;
+	photo?: {
+		src: string;
+		source: string;
+		photographer: string;
+		license: string;
+		licenseUrl: string;
+	};
 }
 
-const { eyebrow, title, description } = Astro.props;
+const { eyebrow, title, description, photo } = Astro.props;
 ---
 
 <section data-page-header class="relative isolate overflow-hidden bg-gradient-to-br from-pine-900 via-pine-800 to-pine-950 text-white">
+  {photo && (
+    <>
+      <img
+        src={photo.src}
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-pine-950/95 via-pine-900/80 to-pine-950/55"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-pine-950/60 via-transparent to-pine-950/20"></div>
+    </>
+  )}
   <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(233,179,42,0.2),transparent_58%)]"></div>
   <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
     <p data-header-el class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">{eyebrow}</p>
     <h1 data-header-el class="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">{title}</h1>
     <p data-header-el class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{description}</p>
   </div>
+  {photo && (
+    <p class="absolute bottom-3 right-4 z-10 max-w-[90%] text-right text-[10px] text-white/80">
+      Festival photo:
+      <a href={photo.source} target="_blank" rel="noreferrer" class="underline underline-offset-2">{photo.photographer}</a>
+      · <a href={photo.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-2">{photo.license}</a>
+    </p>
+  )}
 </section>
